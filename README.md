@@ -2,7 +2,7 @@
 
 Explore the garden, house and neighborhood in 3D. Walk freely or choose **Places → Walk to → Ridge overlook** for a guided route.
 
-[Play the live game](https://overlook-stroll.whatupwilly.chatgpt.site/) · [Start at the ridge](https://overlook-stroll.whatupwilly.chatgpt.site/#ridge)
+[Play the live game](https://whatupwilly.github.io/overlook-stroll/) · [Start at the ridge](https://whatupwilly.github.io/overlook-stroll/#ridge)
 
 ## Run locally
 
@@ -37,6 +37,12 @@ Press **H** for controls. To check a specific area after an edit, open the [trai
 3. Test locally. Try walking with **WASD**, switching the camera with **V**, and starting a guided walk from **Places**.
 4. Commit your edits, run `git push -u origin HEAD`, and open a pull request for the other person to review. Include a screenshot for visual changes.
 
-This repository starts from version 4 of the live game. Merging to `main` updates GitHub only. Publishing to ChatGPT Sites is a separate step.
+## Publishing
+
+Every push or merge to `main` runs the [GitHub Pages workflow](https://github.com/whatupwilly/overlook-stroll/actions/workflows/pages.yml). It checks for `dist/index.html`, checks JavaScript syntax, then publishes the contents of `dist/` to [Overlook Stroll](https://whatupwilly.github.io/overlook-stroll/). Changes on other branches stay off the live site until merged.
+
+If the checks fail, the previous version stays live. Open the failed run in Actions to see which check failed. To undo a release, revert the change on `main` and let the workflow publish again.
+
+The original [ChatGPT Sites copy](https://overlook-stroll.whatupwilly.chatgpt.site/) is separate and does not update from GitHub.
 
 The bundled [Three.js](dist/three.js) library is distributed under its [MIT license](dist/three-license.txt).
